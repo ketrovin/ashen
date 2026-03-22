@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashen Scumm</title>
+  <meta name="description" content="A modern SCUMM-style adventure game engine." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Click-to-start overlay (removed on first click by main.js) -->
+  <div id="splash-overlay">
+    <div class="splash-inner">
+      <h1 class="splash-title">ASHEN SCUMM</h1>
+      <p class="splash-sub">Click anywhere to begin</p>
+    </div>
+  </div>
+
+  <!-- Game canvas — base resolution 320×200, scaled by Renderer -->
+  <canvas id="game-canvas" width="320" height="200"></canvas>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

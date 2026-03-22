@@ -1,0 +1,83 @@
+/* ============================================================
+   ASHEN SCUMM — style.css
+   Global styles. The canvas handles all visual rendering;
+   this file only manages page chrome.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #06040f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── Canvas ──────────────────────────────────────────── */
+#game-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: crosshair;
+  /* Size is set dynamically by Renderer.resize() */
+}
+
+/* ── Splash overlay ──────────────────────────────────── */
+#splash-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a0a2e 0%, #06040f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  cursor: pointer;
+  animation: splashPulse 3s ease-in-out infinite;
+}
+
+@keyframes splashPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.85; }
+}
+
+.splash-inner {
+  text-align: center;
+  pointer-events: none;
+}
+
+.splash-title {
+  font-family: 'VT323', monospace;
+  font-size: clamp(3rem, 10vw, 7rem);
+  color: #cc88ff;
+  text-shadow:
+    0 0 20px #9933ff,
+    0 0 60px #660099,
+    0 0 100px #330066;
+  letter-spacing: 0.1em;
+  animation: titleGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 20px #9933ff, 0 0 60px #660099; }
+  to   { text-shadow: 0 0 40px #cc55ff, 0 0 80px #9900cc, 0 0 120px #440066; }
+}
+
+.splash-sub {
+  margin-top: 1.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(0.8rem, 2vw, 1.1rem);
+  color: #8866aa;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: blinkSub 1.2s step-end infinite;
+}
+
+@keyframes blinkSub {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

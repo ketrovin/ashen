@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+*.suo
+*.user
+
+# Build output
+dist/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Saves (don't commit player saves)
+# assets/data/saves/
+
+# Large binary assets (add to Git LFS instead)
+# assets/audio/**/*.ogg
+# assets/audio/**/*.mp3
+# assets/video/**/*.mp4
